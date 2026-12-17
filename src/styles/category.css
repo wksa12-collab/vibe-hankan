@@ -1,0 +1,70 @@
+/* 카테고리 바로가기: 가볍다 / 깔끔하다 / 알뜰하다 */
+
+.category-shortcut {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+.shortcut-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.shortcut-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.shortcut-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.shortcut-btn:hover .shortcut-icon {
+  transform: translateY(-3px);
+}
+
+.shortcut-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 휴대폰 화면: 4개 한 줄 유지, 크기만 줄이기 */
+@media (max-width: 480px) {
+  .category-shortcut {
+    padding: 28px 14px 0;
+  }
+
+  .shortcut-list {
+    gap: 8px;
+  }
+
+  .shortcut-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .shortcut-name {
+    font-size: 14px;
+  }
+}
