@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 임시 상품 그림 -->
+  <rect width="400" height="400" fill="#e3f2ea"/>
+  <rect x="110" y="120" width="180" height="130" rx="14" fill="#fff" stroke="#3f8f6f" stroke-width="8"/><rect x="100" y="100" width="200" height="34" rx="10" fill="#3f8f6f"/><rect x="175" y="160" width="50" height="12" rx="6" fill="#3f8f6f"/>
+  <text x="200" y="350" text-anchor="middle" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="700" fill="#333">수납 바구니</text>
+</svg>

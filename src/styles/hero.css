@@ -1,0 +1,73 @@
+/* hero banner: 가볍다 / 깔끔하다 / 알뜰하다 */
+
+.hero {
+  background-color: #f4faf7;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  height: 420px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero-title {
+  margin: 0 0 14px;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #1f3d33;
+}
+
+.hero-desc {
+  margin: 0 0 28px;
+  font-size: 17px;
+  color: #4d5e57;
+}
+
+.hero-btn {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #2a9d74;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 30px;
+  cursor: pointer;
+}
+
+.hero-btn:hover {
+  background: #238463;
+}
+
+/* 휴대폰 화면 */
+@media (max-width: 768px) {
+  .hero {
+    background-position: 75% center;
+  }
+
+  .hero-inner {
+    height: 320px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .hero-btn {
+    padding: 12px 24px;
+  }
+}
