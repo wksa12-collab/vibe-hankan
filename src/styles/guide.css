@@ -1,0 +1,77 @@
+/* 이용 안내: 가볍다 / 깔끔하다 / 알뜰하다 — 색, 글꼴, 간격은 theme.css 변수만 쓴다 */
+
+.usage-guide {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.usage-guide-title {
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: normal;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* 넓은 화면: 3단계 가로 */
+.guide-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+}
+
+.guide-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-secondary);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.guide-step-num {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+}
+
+.guide-step-title {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: normal;
+  color: var(--color-primary);
+}
+
+.guide-step-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+/* 좁은 화면: 3단계 세로 */
+@media (max-width: 768px) {
+  .usage-guide {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .guide-steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}

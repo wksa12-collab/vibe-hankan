@@ -1,7 +1,7 @@
 /* hero banner: 가볍다 / 깔끔하다 / 알뜰하다 */
 
 .hero {
-  background-color: #f4faf7;
+  background-color: var(--color-secondary);
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
@@ -23,21 +23,22 @@
   font-size: 42px;
   font-weight: 800;
   letter-spacing: -1px;
-  color: #1f3d33;
+  font-family: var(--font-title);
+  color: var(--color-text);
 }
 
 .hero-desc {
   margin: 0 0 28px;
   font-size: 17px;
-  color: #4d5e57;
+  color: var(--color-text-sub);
 }
 
 .hero-btn {
   font: inherit;
   font-size: 16px;
   font-weight: 600;
-  color: #fff;
-  background: #2a9d74;
+  color: var(--color-white);
+  background: var(--color-primary);
   border: 0;
   border-radius: 999px;
   padding: 14px 30px;
@@ -45,7 +46,7 @@
 }
 
 .hero-btn:hover {
-  background: #238463;
+  background: var(--color-primary-dark);
 }
 
 /* 휴대폰 화면 */

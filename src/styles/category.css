@@ -46,7 +46,7 @@
 .shortcut-name {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
 }
 
 /* 휴대폰 화면: 4개 한 줄 유지, 크기만 줄이기 */

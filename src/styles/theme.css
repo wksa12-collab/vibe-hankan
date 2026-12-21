@@ -1,0 +1,39 @@
+/* 색과 글꼴 시안: 산뜻한 자취 마켓
+   사이트 전체 색과 글꼴은 여기 값만 바꾸면 한꺼번에 바뀐다. */
+
+:root {
+  /* ---------- 시안 색 5개 ---------- */
+  --color-primary: #4542b6;   /* 주 색: 로고, 버튼, 가격, 마우스 올림 */
+  --color-secondary: #eeedfc; /* 보조 색: hero 배경 같은 옅은 면 */
+  --color-bg: #fafaf8;        /* 배경 */
+  --color-text: #24262d;      /* 글자 */
+  --color-accent: #d9ed92;    /* 강조: 장바구니 숫자 배지 */
+
+  /* ---------- 시안 색에서 만든 보조 값 ---------- */
+  --color-white: #fff;                                                  /* 헤더, 카드 바탕 */
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 82%, #000); /* 버튼 마우스 올림 */
+  --color-text-sub: color-mix(in srgb, var(--color-text) 65%, #fff);   /* 설명 글, 유틸 메뉴 */
+  --color-border: color-mix(in srgb, var(--color-text) 12%, #fff);     /* 얇은 선 */
+
+  /* ---------- 시안 글꼴 2개 (index.html 에서 Google Fonts 로 불러옴) ---------- */
+  --font-title: 'Gowun Dodum', 'Noto Sans KR', sans-serif; /* 제목 글꼴 */
+  --font-body: 'Noto Sans KR', 'Malgun Gothic', sans-serif; /* 본문 글꼴 */
+
+  /* ---------- 글자 크기 ---------- */
+  --font-size-sm: 14px;  /* 작은 설명 글 */
+  --font-size-md: 16px;  /* 기본 글 */
+  --font-size-lg: 20px;  /* 작은 제목 */
+  --font-size-xl: 28px;  /* 섹션 제목 */
+
+  /* ---------- 간격 ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --content-width: 1200px; /* 콘텐츠 최대 너비 */
+
+  /* ---------- 모서리 ---------- */
+  --radius-md: 12px;
+  --radius-full: 999px;
+}

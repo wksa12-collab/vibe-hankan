@@ -1,0 +1,101 @@
+/* footer: 가볍다 / 깔끔하다 / 알뜰하다 — 색, 글꼴, 간격은 theme.css 변수만 쓴다 */
+
+.footer {
+  margin-top: var(--space-xl);
+  background: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+/* 넓은 화면: 3단 가로 */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-col p {
+  margin: 0;
+}
+
+.footer-logo {
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+}
+
+.footer-heading {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--font-size-md);
+  font-weight: normal;
+  color: var(--color-text);
+}
+
+.footer-phone {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+.footer-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+}
+
+/* 맨 아래 오른쪽 작은 '관리자' */
+.footer-bottom {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-admin {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.footer-admin:hover {
+  color: var(--color-primary);
+}
+
+/* 좁은 화면: 3단 세로 */
+@media (max-width: 768px) {
+  .footer-inner {
+    padding: var(--space-xl) var(--space-md) var(--space-lg);
+  }
+
+  .footer-cols {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,8 +1,8 @@
 /* 헤더: 가볍다 / 깔끔하다 / 알뜰하다 — 흰 배경, 아래 얇은 선, 포인트 색 하나 */
 
 .header {
-  background: #fff;
-  border-bottom: 1px solid #e6e6e6;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .header-inner {
@@ -34,11 +34,11 @@
 
 .util-btn {
   font-size: 12px;
-  color: #888;
+  color: var(--color-text-sub);
 }
 
 .util-btn:hover {
-  color: #222;
+  color: var(--color-text);
 }
 
 /* ---------- 메인 줄 ---------- */
@@ -53,7 +53,8 @@
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #2a9d74;
+  font-family: var(--font-title);
+  color: var(--color-primary);
   white-space: nowrap;
 }
 
@@ -78,7 +79,7 @@
 }
 
 .category-btn:hover {
-  color: #2a9d74;
+  color: var(--color-primary);
 }
 
 .header-icons {
@@ -91,11 +92,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  color: #333;
+  color: var(--color-text);
 }
 
 .header .icon-btn:hover {
-  color: #2a9d74;
+  color: var(--color-primary);
 }
 
 .icon-count {
@@ -106,8 +107,8 @@
   height: 16px;
   padding: 0 4px;
   border-radius: 8px;
-  background: #2a9d74;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-text);
   font-size: 10px;
   line-height: 16px;
   text-align: center;
