@@ -14,10 +14,38 @@
 }
 
 .product-card {
+  position: relative;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
+}
+
+/* 상품명 버튼: 글자 모양은 그대로, 눌리는 영역은 card 전체 */
+.product-card-btn {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.product-card-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* 키보드로 초점이 오면 card 테두리로 보여 준다 */
+.product-card:has(.product-card-btn:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.product-card-btn:focus-visible {
+  outline: none;
 }
 
 .product-card-img {
