@@ -1,9 +1,9 @@
 /* 카테고리 바로가기: 가볍다 / 깔끔하다 / 알뜰하다 */
 
 .category-shortcut {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 40px 20px 0;
+  padding: var(--space-xl) var(--space-lg) 0;
 }
 
 .shortcut-list {
@@ -49,12 +49,15 @@
   color: var(--color-text);
 }
 
+/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
+@media (max-width: 768px) {
+  .category-shortcut {
+    padding: var(--space-xl) var(--space-md) 0;
+  }
+}
+
 /* 휴대폰 화면: 4개 한 줄 유지, 크기만 줄이기 */
 @media (max-width: 480px) {
-  .category-shortcut {
-    padding: 28px 14px 0;
-  }
-
   .shortcut-list {
     gap: 8px;
   }

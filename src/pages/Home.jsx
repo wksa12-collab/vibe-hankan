@@ -12,9 +12,6 @@ function Home() {
       <CategoryShortcut />
       <ProductList />
       <UsageGuide />
-      <main className="home">
-        <p>한칸살림 준비 중</p>
-      </main>
     </>
   )
 }

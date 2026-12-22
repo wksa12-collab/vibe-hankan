@@ -1,9 +1,9 @@
 /* 상품 card grid: 가볍다 / 깔끔하다 / 알뜰하다 */
 
 .product-list {
-  max-width: 1200px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: var(--space-xl) var(--space-lg) 0;
 }
 
 /* 넓은 화면 3열 */
@@ -45,6 +45,13 @@
   color: var(--color-primary);
 }
 
+/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
+@media (max-width: 768px) {
+  .product-list {
+    padding: var(--space-xl) var(--space-md) 0;
+  }
+}
+
 /* 중간 화면 2열 */
 @media (max-width: 900px) {
   .product-grid {
@@ -55,10 +62,6 @@
 
 /* 휴대폰 화면: 2열 유지, 여백만 줄이기 */
 @media (max-width: 480px) {
-  .product-list {
-    padding: 32px 14px;
-  }
-
   .product-grid {
     gap: 12px;
   }

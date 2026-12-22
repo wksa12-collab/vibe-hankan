@@ -3,7 +3,7 @@
 .usage-guide {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--space-lg) 0;
 }
 
 .usage-guide-title {
@@ -67,7 +67,7 @@
 /* 좁은 화면: 3단계 세로 */
 @media (max-width: 768px) {
   .usage-guide {
-    padding: var(--space-xl) var(--space-md);
+    padding: var(--space-xl) var(--space-md) 0;
   }
 
   .guide-steps {
