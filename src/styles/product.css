@@ -6,6 +6,16 @@
   padding: var(--space-xl) var(--space-lg) 0;
 }
 
+/* 섹션 제목: 베스트 / 신상품 / 전체 상품 (이용 안내 제목과 같은 모양) */
+.product-list-title {
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: normal;
+  color: var(--color-text);
+  text-align: center;
+}
+
 /* 넓은 화면 3열 */
 .product-grid {
   display: grid;

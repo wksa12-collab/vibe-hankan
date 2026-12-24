@@ -2,7 +2,8 @@
 // 상품명 버튼이 card 전체를 덮어서 card 어디를 눌러도 상세 modal 이 열린다.
 function ProductCard({ product, onOpen }) {
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`
-  const price = product.price.toLocaleString('ko-KR')
+  // 할인가가 있으면 할인가, 없으면 정가
+  const price = (product.salePrice ?? product.price).toLocaleString('ko-KR')
 
   return (
     <article className="product-card">
