@@ -1,13 +1,21 @@
-// 상품 card 하나: 이미지, 상품명, 가격
+// 상품 card 하나: 이미지, NEW / BEST badge, 상품명, 가격, 할인률
 // 상품명 버튼이 card 전체를 덮어서 card 어디를 눌러도 상세 modal 이 열린다.
 function ProductCard({ product, onOpen }) {
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`
-  // 할인가가 있으면 할인가, 없으면 정가
-  const price = (product.salePrice ?? product.price).toLocaleString('ko-KR')
+  const hasSale = product.salePrice !== null && product.salePrice < product.price
+  // 할인률(%): 상세 modal 과 같은 계산 (소수점은 반올림)
+  const saleRate = hasSale ? Math.round((1 - product.salePrice / product.price) * 100) : 0
+  const won = (value) => `${value.toLocaleString('ko-KR')}원`
 
   return (
     <article className="product-card">
       <img className="product-card-img" src={imageSrc} alt="" />
+      {(product.isNew || product.isBest) && (
+        <div className="product-card-badges">
+          {product.isNew && <span className="modal-badge modal-badge-new">NEW</span>}
+          {product.isBest && <span className="modal-badge modal-badge-best">BEST</span>}
+        </div>
+      )}
       <div className="product-card-body">
         <h3 className="product-card-name">
           <button
@@ -19,7 +27,24 @@ function ProductCard({ product, onOpen }) {
             {product.name}
           </button>
         </h3>
-        <p className="product-card-price">{price}원</p>
+        {/* 할인 상품은 상세 modal 처럼 정가에 줄을 긋고 할인가를 함께 보여 준다 */}
+        {hasSale ? (
+          <p className="product-card-price">
+            <del className="product-card-price-original">
+              <span className="modal-sr-only">정가 </span>
+              {won(product.price)}
+            </del>
+            <span>
+              <span className="modal-sr-only">할인가 </span>
+              {won(product.salePrice)}
+            </span>
+            <span className="product-card-price-rate">
+              {saleRate}%<span className="modal-sr-only"> 할인</span>
+            </span>
+          </p>
+        ) : (
+          <p className="product-card-price">{won(product.price)}</p>
+        )}
       </div>
     </article>
   )

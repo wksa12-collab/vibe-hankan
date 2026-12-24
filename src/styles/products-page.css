@@ -1,0 +1,108 @@
+/* 상품 목록 화면: 가볍다 / 깔끔하다 / 알뜰하다 — 색, 글꼴, 간격은 theme.css 변수만 쓴다
+   (card grid 모양은 product.css 를 같이 쓴다) */
+
+.products-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) 0;
+}
+
+.products-page-title {
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: normal;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* 카테고리 tab: 넘치면 옆으로 밀어서 보기 */
+.product-tabs {
+  list-style: none;
+  display: flex;
+  justify-content: safe center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-xs); /* 초점 테두리가 잘리지 않게 */
+  overflow-x: auto;
+}
+
+.product-tab {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.product-tab:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.product-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 고른 tab */
+.product-tab[aria-current] {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* tab 아래 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 (휴대폰에서도 같은 자리) */
+.products-page-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.products-page-sort {
+  padding: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.products-page-sort:hover {
+  border-color: var(--color-primary);
+}
+
+.products-page-sort:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.products-page-count {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
+.products-page-empty {
+  margin: 0;
+  padding: var(--space-xl) 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
+@media (max-width: 768px) {
+  .products-page {
+    padding: var(--space-xl) var(--space-md) 0;
+  }
+}

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { heroSlides } from '../data/heroSlides.js'
+import { productsPath } from '../data/productTabs.js'
 import '../styles/hero.css'
 
 // 버튼을 누르면 이동할 상품 목록 위치 이름.
@@ -101,9 +103,15 @@ function HeroBanner() {
             <div className="hero-inner">
               <Title className="hero-title">{slide.title}</Title>
               <p className="hero-desc">{slide.desc}</p>
-              <button type="button" className="hero-btn" onClick={scrollToList}>
-                {slide.button}
-              </button>
+              {slide.tab ? (
+                <Link to={productsPath(slide.tab)} className="hero-btn">
+                  {slide.button}
+                </Link>
+              ) : (
+                <button type="button" className="hero-btn" onClick={scrollToList}>
+                  {slide.button}
+                </button>
+              )}
             </div>
           </div>
         )

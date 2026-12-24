@@ -65,6 +65,15 @@
   object-fit: cover;
 }
 
+/* NEW / BEST badge: 이미지 왼쪽 위 (badge 모양은 modal.css 의 modal-badge 를 같이 쓴다) */
+.product-card-badges {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  display: flex;
+  gap: var(--space-xs);
+}
+
 .product-card-body {
   padding: 14px 16px 18px;
 }
@@ -77,10 +86,28 @@
 }
 
 .product-card-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-sm);
   margin: 0;
   font-size: 18px;
   font-weight: 800;
   color: var(--color-primary);
+}
+
+/* 할인 상품의 정가: 연한 글자색에 가운데 줄 (상세 modal 과 같은 모양) */
+.product-card-price-original {
+  font-size: var(--font-size-sm);
+  font-weight: normal;
+  color: var(--color-text-sub);
+}
+
+/* 할인률 */
+.product-card-price-rate {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 /* 좁은 화면: 좌우 여백을 다른 영역과 같게 */

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/gnb.js'
+import { productTabs, productsPath } from '../data/productTabs.js'
 import '../styles/header.css'
 
-// 아직 이동할 화면이 없어서 모든 메뉴·아이콘은 눌러도 아무 일도 하지 않는 버튼이다.
-// (햄버거 버튼과 drawer 닫기 버튼만 동작한다)
+// 카테고리 메뉴는 상품 목록 화면으로 이동한다. ('1,000원 코너'는 아직 이동하지 않는다)
+// 로고를 누르면 메인 화면으로 이동한다.
+// 유틸 메뉴, 검색·찜·장바구니는 아직 이동할 화면이 없어서 눌러도 아무 일도 하지 않는 버튼이다.
 
 // 휴대폰 화면 기준 (header.css 의 @media 와 같은 값)
 const MOBILE_QUERY = '(max-width: 767px)'
@@ -61,6 +64,17 @@ function CartIcon() {
       <circle cx="9" cy="19.5" r="1.4" fill="currentColor" />
       <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
     </svg>
+  )
+}
+
+// 카테고리 메뉴 하나: 같은 이름의 tab 이 있으면 링크, 없으면(1,000원 코너) 버튼
+function CategoryItem({ name, className, onNavigate }) {
+  const tab = productTabs.find((item) => item.name === name)
+  if (!tab) return <button type="button" className={className}>{name}</button>
+  return (
+    <Link to={productsPath(tab.id)} className={className} onClick={onNavigate}>
+      {name}
+    </Link>
   )
 }
 
@@ -124,13 +138,13 @@ function Header() {
 
         {/* 메인 줄: 로고 / 카테고리 / 아이콘 */}
         <div className="header-inner header-main">
-          <button type="button" className="logo">한칸살림</button>
+          <Link to="/" className="logo">한칸살림</Link>
 
           <nav className="category" aria-label="카테고리">
             <ul className="category-list">
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <button type="button" className="category-btn">{name}</button>
+                  <CategoryItem name={name} className="category-btn" />
                 </li>
               ))}
             </ul>
@@ -191,7 +205,7 @@ function Header() {
             <ul className="drawer-category">
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <button type="button" className="drawer-category-btn">{name}</button>
+                  <CategoryItem name={name} className="drawer-category-btn" onNavigate={closeMenu} />
                 </li>
               ))}
             </ul>

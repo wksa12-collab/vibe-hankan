@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import '../styles/modal.css'
 
-// 상품 상세 modal: 이미지, 상품명, 카테고리, 가격, NEW / BEST / 품절 badge
+// 상품 상세 modal: 이미지, 상품명, 카테고리, 가격, 할인률, 설명, 재고, NEW / BEST / 품절 badge
 // 닫기: x 버튼, 바깥 어두운 배경 클릭, Esc 키
 function ProductModal({ product, onClose }) {
   const modalRef = useRef(null)
@@ -64,6 +64,8 @@ function ProductModal({ product, onClose }) {
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`
   const soldOut = product.stock === 0
   const hasSale = product.salePrice !== null && product.salePrice < product.price
+  // 할인률(%): 소수점은 반올림
+  const saleRate = hasSale ? Math.round((1 - product.salePrice / product.price) * 100) : 0
   const won = (value) => `${value.toLocaleString('ko-KR')}원`
   const titleId = `product-modal-title-${product.id}`
 
@@ -110,12 +112,16 @@ function ProductModal({ product, onClose }) {
                 <span className="modal-sr-only">할인가 </span>
                 {won(product.salePrice)}
               </strong>
+              <span className="modal-price-rate">{saleRate}% 할인</span>
             </p>
           ) : (
             <p className="modal-price">
               <strong className="modal-price-now">{won(product.price)}</strong>
             </p>
           )}
+
+          <p className="modal-desc">{product.description}</p>
+          <p className="modal-stock">재고 {product.stock}개</p>
 
           {soldOut && <p className="modal-sold-out-text">지금은 품절된 상품이에요.</p>}
         </div>

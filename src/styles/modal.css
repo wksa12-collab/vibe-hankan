@@ -146,6 +146,26 @@
   color: var(--color-primary);
 }
 
+/* 할인률 */
+.modal-price-rate {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.modal-desc {
+  margin: var(--space-md) 0 0;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.modal-stock {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+}
+
 .modal-sold-out-text {
   margin: var(--space-md) 0 0;
   font-size: var(--font-size-sm);

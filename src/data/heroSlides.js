@@ -1,4 +1,6 @@
 // hero slider 3장 문구와 배경 사진
+// tab: 버튼을 누르면 상품 목록 화면에서 선택될 tab (productTabs.js 의 id)
+//      없으면 메인의 상품 목록 위치로 스크롤한다. 3장은 이동할 곳을 나중에 정한다.
 // image 는 public/images 안의 경로. 화면에서 배포 주소(base)를 앞에 붙인다.
 export const heroSlides = [
   {
@@ -6,6 +8,7 @@ export const heroSlides = [
     title: '천 원부터 채우는 내 방',
     desc: '퇴근길 지하철에서 몇 번만 누르면 살림 끝.',
     button: '상품 보러가기',
+    tab: 'all',
     image: 'images/hero/hero-1.png',
   },
   {
@@ -13,6 +16,7 @@ export const heroSlides = [
     title: '이번 주 베스트 상품',
     desc: '수납 바구니부터 극세사 수건까지, 실패 없는 기본템.',
     button: '베스트 구경하기',
+    tab: 'best',
     image: 'images/hero/hero-2.png',
   },
   {
