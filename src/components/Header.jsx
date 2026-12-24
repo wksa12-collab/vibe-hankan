@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/gnb.js'
 import { productTabs, productsPath } from '../data/productTabs.js'
 import '../styles/header.css'
 
 // 카테고리 메뉴는 상품 목록 화면으로 이동한다. ('1,000원 코너'는 아직 이동하지 않는다)
 // 로고를 누르면 메인 화면으로 이동한다.
-// 유틸 메뉴, 검색·찜·장바구니는 아직 이동할 화면이 없어서 눌러도 아무 일도 하지 않는 버튼이다.
+// 검색 아이콘을 누르면 상품 목록 화면의 검색창으로 이동한다.
+// 유틸 메뉴, 찜·장바구니는 아직 이동할 화면이 없어서 눌러도 아무 일도 하지 않는 버튼이다.
 
 // 휴대폰 화면 기준 (header.css 의 @media 와 같은 값)
 const MOBILE_QUERY = '(max-width: 767px)'
@@ -79,6 +80,11 @@ function CategoryItem({ name, className, onNavigate }) {
 }
 
 function Header() {
+  // 이미 상품 목록 화면이면 고른 tab 을 그대로 둔 채 검색창으로 간다
+  const location = useLocation()
+  const searchPath =
+    location.pathname === '/products' ? `/products${location.search}` : '/products'
+
   // 스크롤을 조금이라도 내리면 true → 아래 옅은 그림자
   const [scrolled, setScrolled] = useState(false)
   // 휴대폰 메뉴(drawer) 열림 여부
@@ -151,9 +157,9 @@ function Header() {
           </nav>
 
           <div className="header-icons">
-            <button type="button" className="icon-btn" aria-label="검색">
+            <Link to={searchPath} state={{ focusSearch: true }} className="icon-btn" aria-label="검색">
               <SearchIcon />
-            </button>
+            </Link>
             <button type="button" className="icon-btn" aria-label="찜 0개">
               <HeartIcon />
               <span className="icon-count">0</span>
