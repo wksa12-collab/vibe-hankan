@@ -4,10 +4,6 @@ import { heroSlides } from '../data/heroSlides.js'
 import { productsPath } from '../data/productTabs.js'
 import '../styles/hero.css'
 
-// 버튼을 누르면 이동할 상품 목록 위치 이름.
-// 상품 목록 영역에 id="product-list" 가 붙어 있다.
-export const PRODUCT_LIST_ID = 'product-list'
-
 const AUTOPLAY_TIME = 4000 // 4초마다 다음 장
 const SWIPE_DISTANCE = 50 // 손가락을 50px 넘게 밀어야 넘어간다
 
@@ -45,14 +41,6 @@ function HeroBanner() {
     }, AUTOPLAY_TIME)
     return () => clearTimeout(timer)
   }, [current, paused, reducedMotion, total])
-
-  // HashRouter 는 주소의 # 을 화면 이동에 쓰므로 href="#..." 대신 스크롤 함수로 이동한다.
-  const scrollToList = () => {
-    const target = document.getElementById(PRODUCT_LIST_ID)
-    if (target) {
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
-    }
-  }
 
   // 휴대폰 swipe: 손가락을 왼쪽으로 밀면 다음 장, 오른쪽으로 밀면 이전 장
   const handleTouchStart = (event) => {
@@ -103,15 +91,9 @@ function HeroBanner() {
             <div className="hero-inner">
               <Title className="hero-title">{slide.title}</Title>
               <p className="hero-desc">{slide.desc}</p>
-              {slide.tab ? (
-                <Link to={productsPath(slide.tab)} className="hero-btn">
-                  {slide.button}
-                </Link>
-              ) : (
-                <button type="button" className="hero-btn" onClick={scrollToList}>
-                  {slide.button}
-                </button>
-              )}
+              <Link to={productsPath(slide.tab, slide.price)} className="hero-btn">
+                {slide.button}
+              </Link>
             </div>
           </div>
         )

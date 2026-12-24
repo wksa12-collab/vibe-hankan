@@ -57,11 +57,24 @@
   border-color: var(--color-primary);
 }
 
-/* 검색창: tab 아래 가운데, 좁은 화면에서는 폭에 맞춘다 */
+/* tab 아래 한 줄: 검색창 + 가격대 버튼 */
+.products-page-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* 가격대 버튼 줄이 좁아질 수 있어야 넘칠 때 옆으로 밀린다 */
+.filter-tabs {
+  min-width: 0;
+}
+
 .product-search {
   position: relative;
-  max-width: 480px;
-  margin: var(--space-md) auto 0;
+  flex: 0 1 360px;
+  min-width: 0;
 }
 
 .product-search-input {
@@ -157,9 +170,45 @@
   text-align: center;
 }
 
+.products-page-empty p {
+  margin: 0 0 var(--space-md);
+}
+
+/* 조건 지우기 버튼 */
+.products-page-reset {
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  color: var(--color-white);
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.products-page-reset:hover {
+  background: var(--color-primary-dark);
+}
+
+.products-page-reset:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
 @media (max-width: 768px) {
   .products-page {
     padding: var(--space-xl) var(--space-md) 0;
+  }
+
+  /* 검색창 아래에 가격대 버튼을 두고, 넘치면 옆으로 밀어서 본다 */
+  .products-page-filter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+
+  .product-search {
+    flex: none;
   }
 }

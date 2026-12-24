@@ -1,4 +1,4 @@
-import HeroBanner, { PRODUCT_LIST_ID } from '../components/HeroBanner.jsx'
+import HeroBanner from '../components/HeroBanner.jsx'
 import CategoryShortcut from '../components/CategoryShortcut.jsx'
 import ProductList from '../components/ProductList.jsx'
 import UsageGuide from '../components/UsageGuide.jsx'
@@ -15,8 +15,7 @@ function Home() {
       <CategoryShortcut />
       <ProductList title="베스트" items={bestProducts} />
       <ProductList title="신상품" items={newProducts} />
-      {/* hero banner 3장 버튼이 찾아오는 위치 */}
-      <ProductList id={PRODUCT_LIST_ID} title="전체 상품" items={products} />
+      <ProductList title="전체 상품" items={products} />
       <UsageGuide />
     </>
   )

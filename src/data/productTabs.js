@@ -11,7 +11,12 @@ export const productTabs = [
   { id: 'new', name: '신상품', match: (product) => product.isNew },
 ]
 
-// tab 이 선택된 상품 목록 화면 주소. '전체'는 tab 을 붙이지 않는다.
-export function productsPath(tabId) {
-  return tabId === 'all' ? '/products' : `/products?tab=${tabId}`
+// tab 과 가격대가 선택된 상품 목록 화면 주소. '전체'인 것은 주소에 붙이지 않는다.
+// 예: productsPath('kitchen', 2000) → /products?tab=kitchen&price=2000
+export function productsPath(tabId, price = null) {
+  const params = new URLSearchParams()
+  if (tabId !== 'all') params.set('tab', tabId)
+  if (price !== null) params.set('price', price)
+  const search = params.toString()
+  return search ? `/products?${search}` : '/products'
 }

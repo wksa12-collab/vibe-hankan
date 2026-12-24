@@ -4,7 +4,7 @@ import { utilMenu, categoryMenu } from '../data/gnb.js'
 import { productTabs, productsPath } from '../data/productTabs.js'
 import '../styles/header.css'
 
-// 카테고리 메뉴는 상품 목록 화면으로 이동한다. ('1,000원 코너'는 아직 이동하지 않는다)
+// 카테고리 메뉴는 상품 목록 화면으로 이동한다.
 // 로고를 누르면 메인 화면으로 이동한다.
 // 검색 아이콘을 누르면 상품 목록 화면의 검색창으로 이동한다.
 // 유틸 메뉴, 찜·장바구니는 아직 이동할 화면이 없어서 눌러도 아무 일도 하지 않는 버튼이다.
@@ -68,12 +68,17 @@ function CartIcon() {
   )
 }
 
-// 카테고리 메뉴 하나: 같은 이름의 tab 이 있으면 링크, 없으면(1,000원 코너) 버튼
+// 카테고리 메뉴 하나: 같은 이름의 tab 으로 이동한다.
+// tab 이 없는 '1,000원 코너'는 tab '전체' + 가격대 1,000원으로 이동하고, 입력해 둔 검색어는 지운다.
 function CategoryItem({ name, className, onNavigate }) {
   const tab = productTabs.find((item) => item.name === name)
-  if (!tab) return <button type="button" className={className}>{name}</button>
   return (
-    <Link to={productsPath(tab.id)} className={className} onClick={onNavigate}>
+    <Link
+      to={tab ? productsPath(tab.id) : productsPath('all', 1000)}
+      state={tab ? undefined : { resetSearch: true }}
+      className={className}
+      onClick={onNavigate}
+    >
       {name}
     </Link>
   )
