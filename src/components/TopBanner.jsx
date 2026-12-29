@@ -34,12 +34,14 @@ function TopBanner() {
 
   return (
     <aside className="top-banner" aria-label="혜택 안내">
-      <p className="top-banner-text">첫 주문 배송비 무료</p>
-      <button type="button" className="top-banner-close" aria-label="띠배너 닫기" onClick={handleClose}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      </button>
+      <div className="top-banner-inner">
+        <p className="top-banner-text">첫 주문 배송비 무료</p>
+        <button type="button" className="top-banner-close" aria-label="띠배너 닫기" onClick={handleClose}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
     </aside>
   )
 }

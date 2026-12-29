@@ -4,7 +4,7 @@
 .products-page {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) 0;
+  padding: var(--space-xl) var(--content-padding) 0;
 }
 
 .products-page-title {
@@ -73,8 +73,8 @@
 
 .product-search {
   position: relative;
-  flex: 0 1 360px;
-  min-width: 0;
+  flex: none;
+  width: 320px;
 }
 
 .product-search-input {
@@ -195,12 +195,8 @@
   outline-offset: 2px;
 }
 
-/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
-@media (max-width: 768px) {
-  .products-page {
-    padding: var(--space-xl) var(--space-md) 0;
-  }
-
+/* 휴대폰 화면 */
+@media (max-width: 767px) {
   /* 검색창 아래에 가격대 버튼을 두고, 넘치면 옆으로 밀어서 본다 */
   .products-page-filter {
     flex-direction: column;
@@ -209,6 +205,6 @@
   }
 
   .product-search {
-    flex: none;
+    width: 100%;
   }
 }

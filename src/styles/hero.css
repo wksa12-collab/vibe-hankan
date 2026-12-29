@@ -44,7 +44,7 @@
   max-width: var(--content-width);
   height: 100%;
   margin: 0 auto;
-  padding: 0 calc(var(--space-xl) + var(--space-lg));
+  padding: 0 var(--content-padding);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -167,10 +167,6 @@
     background-position: 75% center;
   }
 
-  .hero-inner {
-    padding: 0 var(--space-md);
-  }
-
   .hero-title {
     font-size: 28px;
   }
@@ -182,6 +178,13 @@
 
   .hero-btn {
     padding: 12px 24px;
+  }
+}
+
+/* 중간 화면: 글자가 prev / next 버튼과 겹치지 않게 여백을 더 준다 */
+@media (min-width: 768px) and (max-width: 1296px) {
+  .hero-inner {
+    padding: 0 calc(var(--space-xl) + var(--space-lg));
   }
 }
 

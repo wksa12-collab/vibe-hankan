@@ -21,7 +21,7 @@
 .header-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--content-padding);
 }
 
 /* 버튼 기본 모양 지우기 (눌러도 이동하지 않는 메뉴) */
@@ -141,13 +141,6 @@
 /* 햄버거 버튼: 휴대폰 화면에서만 보인다 */
 .header .menu-btn {
   display: none;
-}
-
-/* 좌우 여백은 다른 영역과 같은 기준(768px)으로 줄인다 */
-@media (max-width: 768px) {
-  .header-inner {
-    padding: 0 var(--space-md);
-  }
 }
 
 /* ---------- 휴대폰 화면(767px 이하): 로고 + 아이콘만, 메뉴는 햄버거 안으로 ---------- */

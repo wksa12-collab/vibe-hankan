@@ -3,7 +3,7 @@
 .category-shortcut {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) 0;
+  padding: var(--section-space) var(--content-padding);
 }
 
 .shortcut-list {
@@ -48,13 +48,6 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--color-text);
-}
-
-/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
-@media (max-width: 768px) {
-  .category-shortcut {
-    padding: var(--space-xl) var(--space-md) 0;
-  }
 }
 
 /* 휴대폰 화면: 4개 한 줄 유지, 크기만 줄이기 */

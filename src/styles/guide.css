@@ -1,9 +1,14 @@
 /* 이용 안내: 가볍다 / 깔끔하다 / 알뜰하다 — 색, 글꼴, 간격은 theme.css 변수만 쓴다 */
 
+/* 배경은 화면 끝까지, 안쪽 내용만 최대 너비 */
 .usage-guide {
+  background: var(--color-secondary-light);
+}
+
+.usage-guide-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) 0;
+  padding: var(--section-space) var(--content-padding);
 }
 
 .usage-guide-title {
@@ -66,10 +71,6 @@
 
 /* 좁은 화면: 3단계 세로 */
 @media (max-width: 768px) {
-  .usage-guide {
-    padding: var(--space-xl) var(--space-md) 0;
-  }
-
   .guide-steps {
     grid-template-columns: 1fr;
     gap: var(--space-md);

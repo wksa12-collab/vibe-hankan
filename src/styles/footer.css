@@ -11,7 +11,7 @@
 .footer-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  padding: var(--space-xl) var(--content-padding) var(--space-lg);
 }
 
 /* 넓은 화면: 3단 가로 */
@@ -91,10 +91,6 @@
 
 /* 좁은 화면: 3단 세로 */
 @media (max-width: 768px) {
-  .footer-inner {
-    padding: var(--space-xl) var(--space-md) var(--space-lg);
-  }
-
   .footer-cols {
     grid-template-columns: 1fr;
   }

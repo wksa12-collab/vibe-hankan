@@ -10,6 +10,7 @@
   --color-accent: #d9ed92;    /* 강조: 장바구니 숫자 배지 */
 
   /* ---------- 시안 색에서 만든 보조 값 ---------- */
+  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 45%, #fff); /* 이용 안내 배경: 아주 연한 보조색 */
   --color-white: #fff;                                                  /* 헤더, 카드 바탕 */
   --color-primary-dark: color-mix(in srgb, var(--color-primary) 82%, #000); /* 버튼 마우스 올림 */
   --color-text-sub: color-mix(in srgb, var(--color-text) 65%, #fff);   /* 설명 글, 유틸 메뉴 */
@@ -31,9 +32,18 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 48px;
-  --content-width: 1200px; /* 콘텐츠 최대 너비 */
+  --content-width: 1200px; /* 안쪽 내용 최대 너비 (좌우 여백 포함) */
+  --content-padding: 20px; /* 안쪽 내용 좌우 여백 */
+  --section-space: 80px;   /* 메인 section 위아래 여백 (휴대폰은 맨 아래에서 48px) */
 
   /* ---------- 모서리 ---------- */
   --radius-md: 12px;
   --radius-full: 999px;
+}
+
+/* 휴대폰 화면 */
+@media (max-width: 767px) {
+  :root {
+    --section-space: 48px;
+  }
 }

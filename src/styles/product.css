@@ -3,7 +3,7 @@
 .product-list {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) 0;
+  padding: var(--section-space) var(--content-padding);
 }
 
 /* 섹션 제목: 베스트 / 신상품 / 전체 상품 (이용 안내 제목과 같은 모양) */
@@ -108,13 +108,6 @@
   font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--color-text);
-}
-
-/* 좁은 화면: 좌우 여백을 다른 영역과 같게 */
-@media (max-width: 768px) {
-  .product-list {
-    padding: var(--space-xl) var(--space-md) 0;
-  }
 }
 
 /* 중간 화면 2열 */

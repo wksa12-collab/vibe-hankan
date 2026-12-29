@@ -1,15 +1,20 @@
 /* 띠배너: GNB 위 한 줄. 고정하지 않아서 스크롤하면 위로 올라가고 GNB 만 남는다 */
 
+/* 배경은 화면 끝까지, 안쪽 내용만 최대 너비 */
 .top-banner {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.top-banner-inner {
   position: relative; /* X 버튼 위치 기준 */
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+  max-width: var(--content-width);
   height: 40px;
-  padding: 0 48px; /* 글자가 오른쪽 X 버튼과 겹치지 않게 */
-  background: var(--color-accent);
-  color: var(--color-text);
+  margin: 0 auto;
+  padding: 0 calc(var(--content-padding) + 32px); /* 글자가 오른쪽 X 버튼과 겹치지 않게 */
 }
 
 /* 좁은 화면에서도 한 줄: 넘치면 말줄임표(…) */
@@ -26,7 +31,7 @@
 .top-banner-close {
   position: absolute;
   top: 0;
-  right: var(--space-xs);
+  right: calc(var(--content-padding) - 10px); /* 버튼 안쪽 빈칸만큼 당겨서 X 그림을 내용 끝에 맞춘다 */
   display: flex;
   align-items: center;
   justify-content: center;
