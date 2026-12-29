@@ -1,0 +1,44 @@
+/* 띠배너: GNB 위 한 줄. 고정하지 않아서 스크롤하면 위로 올라가고 GNB 만 남는다 */
+
+.top-banner {
+  position: relative; /* X 버튼 위치 기준 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 48px; /* 글자가 오른쪽 X 버튼과 겹치지 않게 */
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* 좁은 화면에서도 한 줄: 넘치면 말줄임표(…) */
+.top-banner-text {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.top-banner-close {
+  position: absolute;
+  top: 0;
+  right: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.top-banner-close:hover {
+  color: var(--color-primary);
+}
