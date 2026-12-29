@@ -202,3 +202,54 @@
     font-size: var(--font-size-lg);
   }
 }
+
+/* 찜 / 장바구니 버튼 */
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.modal-action-btn {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  font: inherit;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.modal-action-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.modal-action-btn.is-wished {
+  color: var(--color-primary);
+  background: var(--color-secondary);
+  border-color: var(--color-primary);
+}
+
+.modal-action-btn.is-in-cart {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.modal-action-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.modal-action-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

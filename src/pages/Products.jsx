@@ -6,11 +6,14 @@ import ProductSearch from '../components/ProductSearch.jsx'
 import ProductTabs from '../components/ProductTabs.jsx'
 import { products } from '../data/products.js'
 import { productPrices } from '../data/productPrices.js'
-import { productTabs, productsPath } from '../data/productTabs.js'
+import { findProductTab, productsPath } from '../data/productTabs.js'
 import { productSorts, sellingPrice } from '../data/productSorts.js'
 import '../styles/products-page.css'
 
-// 상품 목록 화면 (#/products): 제목, 카테고리 tab, 검색창, 가격대, 결과 개수, 정렬, card grid
+// 처음에 보여 줄 상품 개수. '더보기'를 누를 때마다 이만큼 더 보여 준다.
+const PAGE_SIZE = 12
+
+// 상품 목록 화면 (#/products): 제목, 카테고리 tab, 검색창, 가격대, 결과 개수, 정렬, card grid, 더보기
 // 고른 tab 과 가격대는 주소(?tab=...&price=...)에서 읽으므로 새로고침해도 유지된다.
 function Products() {
   const [searchParams] = useSearchParams()
@@ -20,9 +23,8 @@ function Products() {
   const [sortId, setSortId] = useState('default')
   // 검색창에 입력한 글자. 정렬처럼 tab 을 바꿔도 유지된다.
   const [query, setQuery] = useState('')
-  const tabId = searchParams.get('tab')
   // tab 이 없거나 모르는 이름이면 '전체'
-  const currentTab = productTabs.find((tab) => tab.id === tabId) ?? productTabs[0]
+  const currentTab = findProductTab(searchParams.get('tab'))
   const currentSort = productSorts.find((sort) => sort.id === sortId)
   // price 가 없거나 버튼에 없는 값이면 '전체'(null)
   const currentPrice =
@@ -33,6 +35,14 @@ function Products() {
   if (location.key !== lastKey) {
     setLastKey(location.key)
     if (location.state?.resetSearch) setQuery('')
+  }
+
+  // 지금 보여 줄 최대 개수. tab 을 바꾸면 다시 12개부터 보여 준다.
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [lastTabId, setLastTabId] = useState(currentTab.id)
+  if (currentTab.id !== lastTabId) {
+    setLastTabId(currentTab.id)
+    setVisibleCount(PAGE_SIZE)
   }
 
   // 조건 지우기: tab, 검색, 가격대를 모두 처음으로 (정렬은 그대로)
@@ -74,7 +84,17 @@ function Products() {
         </select>
       </div>
 
-      {items.length > 0 && <ProductGrid key={currentTab.id} items={items} />}
+      {items.length > 0 && <ProductGrid key={currentTab.id} items={items.slice(0, visibleCount)} />}
+      {/* 아직 안 보인 상품이 있을 때만 나온다. 예: 더보기(12/24) */}
+      {items.length > visibleCount && (
+        <button
+          type="button"
+          className="products-page-more"
+          onClick={() => setVisibleCount(visibleCount + PAGE_SIZE)}
+        >
+          더보기({visibleCount}/{items.length})
+        </button>
+      )}
       {tabItems.length === 0 && <p className="products-page-empty">준비 중인 상품입니다</p>}
       {tabItems.length > 0 && items.length === 0 && (
         <div className="products-page-empty">

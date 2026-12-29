@@ -24,8 +24,9 @@
   padding: 0 var(--content-padding);
 }
 
-/* 버튼 기본 모양 지우기 (눌러도 이동하지 않는 메뉴) */
+/* 버튼과 링크 기본 모양 지우기 */
 .header button,
+.header .util-btn,
 .header .category-btn {
   font: inherit;
   color: inherit;
@@ -53,10 +54,19 @@
 .util-btn {
   font-size: 12px;
   color: var(--color-text-sub);
+  text-decoration: none;
 }
 
 .util-btn:hover {
   color: var(--color-text);
+}
+
+/* 지금 보고 있는 화면의 메뉴 */
+.header .util-btn[aria-current],
+.header .category-btn[aria-current],
+.drawer .drawer-category-btn[aria-current],
+.drawer .drawer-util-btn[aria-current] {
+  color: var(--color-primary);
 }
 
 /* ---------- 메인 줄 ---------- */
@@ -266,6 +276,7 @@
 }
 
 .drawer .drawer-util-btn {
+  text-decoration: none;
   font-size: var(--font-size-sm);
   color: var(--color-text-sub);
 }

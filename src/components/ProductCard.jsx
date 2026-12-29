@@ -1,5 +1,9 @@
-// 상품 card 하나: 이미지, NEW / BEST badge, 상품명, 가격, 할인률
+import CartButton from './CartButton.jsx'
+import WishButton from './WishButton.jsx'
+
+// 상품 card 하나: 이미지, 찜·장바구니 버튼, NEW / BEST badge, 상품명, 가격, 할인률
 // 상품명 버튼이 card 전체를 덮어서 card 어디를 눌러도 상세 modal 이 열린다.
+// 찜·장바구니 버튼은 그 위에 따로 올려 두어서 눌러도 modal 이 열리지 않는다.
 function ProductCard({ product, onOpen }) {
   const imageSrc = `${import.meta.env.BASE_URL}${product.image}`
   const hasSale = product.salePrice !== null && product.salePrice < product.price
@@ -9,7 +13,13 @@ function ProductCard({ product, onOpen }) {
 
   return (
     <article className="product-card">
-      <img className="product-card-img" src={imageSrc} alt="" />
+      <div className="product-card-img-wrap">
+        <img className="product-card-img" src={imageSrc} alt="" />
+        <div className="product-card-actions">
+          <WishButton product={product} />
+          <CartButton product={product} />
+        </div>
+      </div>
       {(product.isNew || product.isBest) && (
         <div className="product-card-badges">
           {product.isNew && <span className="modal-badge modal-badge-new">NEW</span>}

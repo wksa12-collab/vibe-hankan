@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import CartButton from './CartButton.jsx'
+import WishButton from './WishButton.jsx'
 import '../styles/modal.css'
 
-// 상품 상세 modal: 이미지, 상품명, 카테고리, 가격, 할인률, 설명, 재고, NEW / BEST / 품절 badge
+// 상품 상세 modal: 이미지, 상품명, 카테고리, 가격, 할인률, 설명, 재고, NEW / BEST / 품절 badge, 찜·장바구니 버튼
 // 닫기: x 버튼, 바깥 어두운 배경 클릭, Esc 키
 function ProductModal({ product, onClose }) {
   const modalRef = useRef(null)
@@ -39,7 +41,7 @@ function ProductModal({ product, onClose }) {
       if (event.key !== 'Tab' || !modalRef.current) return
 
       const focusable = modalRef.current.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        'button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       )
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
@@ -124,6 +126,11 @@ function ProductModal({ product, onClose }) {
           <p className="modal-stock">재고 {product.stock}개</p>
 
           {soldOut && <p className="modal-sold-out-text">지금은 품절된 상품이에요.</p>}
+
+          <div className="modal-actions">
+            <WishButton product={product} withText />
+            <CartButton product={product} withText />
+          </div>
         </div>
       </div>
     </div>,

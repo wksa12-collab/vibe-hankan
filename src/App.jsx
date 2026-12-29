@@ -1,6 +1,14 @@
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
+import Cart from './pages/Cart.jsx'
+import Checkout from './pages/Checkout.jsx'
+import OrderDone from './pages/OrderDone.jsx'
+import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import MyPage from './pages/MyPage.jsx'
+import Admin from './pages/Admin.jsx'
+import NotFound from './pages/NotFound.jsx'
 import TopBanner from './components/TopBanner.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -16,6 +24,15 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-done" element={<OrderDone />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/mypage" element={<MyPage />} />
+        <Route path="/admin" element={<Admin />} />
+        {/* 위에 없는 주소 */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </>

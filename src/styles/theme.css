@@ -12,6 +12,7 @@
   /* ---------- 시안 색에서 만든 보조 값 ---------- */
   --color-secondary-light: color-mix(in srgb, var(--color-secondary) 45%, #fff); /* 이용 안내 배경: 아주 연한 보조색 */
   --color-white: #fff;                                                  /* 헤더, 카드 바탕 */
+  --color-error: #c62828;                                               /* 입력 칸이 잘못됐을 때 빨간 안내 */
   --color-primary-dark: color-mix(in srgb, var(--color-primary) 82%, #000); /* 버튼 마우스 올림 */
   --color-text-sub: color-mix(in srgb, var(--color-text) 65%, #fff);   /* 설명 글, 유틸 메뉴 */
   --color-border: color-mix(in srgb, var(--color-text) 12%, #fff);     /* 얇은 선 */

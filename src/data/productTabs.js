@@ -11,6 +11,11 @@ export const productTabs = [
   { id: 'new', name: '신상품', match: (product) => product.isNew },
 ]
 
+// 주소의 tab 이름으로 tab 을 찾는다. 없거나 모르는 이름이면 '전체'
+export function findProductTab(tabId) {
+  return productTabs.find((tab) => tab.id === tabId) ?? productTabs[0]
+}
+
 // tab 과 가격대가 선택된 상품 목록 화면 주소. '전체'인 것은 주소에 붙이지 않는다.
 // 예: productsPath('kitchen', 2000) → /products?tab=kitchen&price=2000
 export function productsPath(tabId, price = null) {

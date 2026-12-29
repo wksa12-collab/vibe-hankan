@@ -6,9 +6,30 @@
   padding: var(--section-space) var(--content-padding);
 }
 
+/* 제목 줄: 제목은 가운데, '더 보기'는 오른쪽 끝 */
+.product-list-head {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.product-list-more {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  padding: var(--space-sm) 0;
+  transform: translateY(-50%);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-sub);
+  text-decoration: none;
+}
+
+.product-list-more:hover {
+  color: var(--color-primary);
+}
+
 /* 섹션 제목: 베스트 / 신상품 / 전체 상품 (이용 안내 제목과 같은 모양) */
 .product-list-title {
-  margin: 0 0 var(--space-lg);
+  margin: 0;
   font-family: var(--font-title);
   font-size: var(--font-size-xl);
   font-weight: normal;
@@ -16,11 +37,11 @@
   text-align: center;
 }
 
-/* 넓은 화면 3열 */
+/* 넓은 화면 4열 */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .product-card {
@@ -63,6 +84,57 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+}
+
+/* 찜·장바구니 버튼: 이미지 오른쪽 아래 (badge 는 왼쪽 위라서 겹치지 않는다) */
+.product-card-img-wrap {
+  position: relative;
+}
+
+.product-card-actions {
+  position: absolute;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 1; /* card 전체를 덮는 상품명 버튼보다 위 */
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.card-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.card-icon-btn:hover,
+.card-icon-btn.is-wished {
+  color: var(--color-primary);
+}
+
+/* 장바구니에 담긴 상품: 주 색으로 채운다 */
+.card-icon-btn.is-in-cart {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.card-icon-btn:disabled {
+  color: var(--color-text-sub);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.card-icon-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* NEW / BEST badge: 이미지 왼쪽 위 (badge 모양은 modal.css 의 modal-badge 를 같이 쓴다) */
@@ -110,20 +182,27 @@
   color: var(--color-text);
 }
 
-/* 중간 화면 2열 */
+/* 중간 화면: 4열 유지, 간격만 줄이기 */
 @media (max-width: 900px) {
   .product-grid {
+    gap: 12px;
+  }
+}
+
+/* 좁은 화면 2열 */
+@media (max-width: 640px) {
+  .product-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  }
+
+  /* 메인 전체 상품: 2열에서도 3줄(6개)까지만 보이게 7번째부터 숨긴다 */
+  .product-list-three-rows .product-card:nth-child(n + 7) {
+    display: none;
   }
 }
 
 /* 휴대폰 화면: 2열 유지, 여백만 줄이기 */
 @media (max-width: 480px) {
-  .product-grid {
-    gap: 12px;
-  }
-
   .product-card-body {
     padding: 10px 12px 14px;
   }

@@ -1,0 +1,61 @@
+/* 내용이 짧은 화면: 준비 중인 화면, 없는 주소 화면 */
+
+.simple-page {
+  max-width: var(--content-width);
+  min-height: 50vh; /* 내용이 짧아도 footer 가 너무 위로 올라오지 않게 */
+  margin: 0 auto;
+  padding: var(--section-space) var(--content-padding);
+  text-align: center;
+}
+
+.simple-page-title {
+  margin: 0 0 var(--space-lg);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: normal;
+  color: var(--color-text);
+  word-break: keep-all;
+}
+
+.simple-page-text {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-sub);
+}
+
+.simple-page-btn {
+  display: inline-block;
+  padding: 12px var(--space-lg);
+  font-size: var(--font-size-md);
+  color: var(--color-white);
+  text-decoration: none;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.simple-page-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.simple-page-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 화면 안의 작은 제목 (마이페이지의 '찜한 상품') */
+.simple-page-subtitle {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* '담은 상품이 없습니다' 글과 아래 버튼 사이 간격 */
+.simple-page-empty {
+  margin-bottom: var(--space-lg);
+}
+
+/* 가운데 정렬 화면 안에서도 상품 card 글자는 왼쪽부터 */
+.simple-page .product-grid {
+  text-align: left;
+}

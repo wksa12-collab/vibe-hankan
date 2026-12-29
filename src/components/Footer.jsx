@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { shopName, customerCenter, guideLinks } from '../data/footer.js'
 import '../styles/footer.css'
 
@@ -17,8 +18,8 @@ function Footer() {
             </p>
           </div>
 
-          {/* ② 고객센터 */}
-          <div className="footer-col">
+          {/* ② 고객센터: GNB 의 '고객센터'를 누르면 id 로 찾아 이 위치로 온다 */}
+          <div id="customer-center" className="footer-col">
             <h2 className="footer-heading">고객센터</h2>
             <p className="footer-phone">{customerCenter.phone}</p>
             <p className="footer-text">{customerCenter.hours}</p>
@@ -38,11 +39,11 @@ function Footer() {
           </div>
         </div>
 
-        {/* 관리자: 아직 화면이 없어서 눌러도 이동하지 않는 버튼 */}
+        {/* 관리자 화면으로 이동 */}
         <div className="footer-bottom">
-          <button type="button" className="footer-admin">
+          <Link to="/admin" className="footer-admin">
             관리자
-          </button>
+          </Link>
         </div>
       </div>
     </footer>
