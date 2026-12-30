@@ -23,7 +23,7 @@ function ProductSearch({ value, onChange }) {
         ref={inputRef}
         type="text"
         className="product-search-input"
-        placeholder="상품명을 입력하세요"
+        placeholder="상품명 검색 (예: 수세미)"
         aria-label="상품명 검색"
         autoComplete="off"
         enterKeyHint="search"

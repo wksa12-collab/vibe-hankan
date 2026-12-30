@@ -18,8 +18,8 @@ function Login() {
     event.preventDefault()
     if (sending) return
     const nextErrors = {}
-    if (!email.trim()) nextErrors.email = '이메일을 입력해 주세요.'
-    if (!password) nextErrors.password = '비밀번호를 입력해 주세요.'
+    if (!email.trim()) nextErrors.email = '이메일을 입력하세요.'
+    if (!password) nextErrors.password = '비밀번호를 입력하세요.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
@@ -29,7 +29,7 @@ function Login() {
       if (ok) setPassword('')
       else setErrors({ form: '이메일 또는 비밀번호가 맞지 않습니다.' })
     } catch {
-      setErrors({ form: '이 브라우저에서는 로그인할 수 없습니다. 주소가 https 나 localhost 인지 확인해 주세요.' })
+      setErrors({ form: '로그인할 수 없습니다. 주소가 https로 시작하는지 확인하세요.' })
     }
     setSending(false)
   }
@@ -39,8 +39,8 @@ function Login() {
       <main className="auth-page">
         <div className="auth-box">
           <h1 className="auth-title">{member.name}님, 반갑습니다</h1>
-          <p className="auth-text">{member.email} 로 로그인했습니다.</p>
-          <Link to="/products" className="auth-submit">상품 보러 가기</Link>
+          <p className="auth-text">로그인한 이메일: {member.email}</p>
+          <Link to="/products" className="auth-submit">필요한 것 찾기</Link>
           <button type="button" className="auth-sub-btn" onClick={logout}>로그아웃</button>
         </div>
       </main>
@@ -51,7 +51,7 @@ function Login() {
     <main className="auth-page">
       <form className="auth-box" onSubmit={handleSubmit} noValidate>
         <h1 className="auth-title">로그인</h1>
-        {signedUpEmail && <p className="auth-text" role="status">가입이 끝났습니다. 로그인해 주세요.</p>}
+        {signedUpEmail && <p className="auth-text" role="status">가입이 끝났습니다. 로그인하세요.</p>}
         <AuthField
           label="이메일"
           type="email"

@@ -45,7 +45,7 @@ function Products() {
     setVisibleCount(PAGE_SIZE)
   }
 
-  // 조건 지우기: tab, 검색, 가격대를 모두 처음으로 (정렬은 그대로)
+  // 전체 상품 보기: tab, 검색, 가격대를 모두 처음으로 (정렬은 그대로)
   const resetFilters = () => {
     setQuery('')
     navigate(productsPath('all'), { state: { keepScroll: true } })
@@ -60,9 +60,14 @@ function Products() {
     .filter((product) => product.name.toLowerCase().includes(keyword.toLowerCase()))
     .sort(currentSort.compare)
 
+  // 검색어와 이름이 맞는 상품이 하나도 없는지 (있는데 tab·가격대 때문에 안 보이는 것과 구분한다)
+  const noSearchResult =
+    keyword !== '' &&
+    !products.some((product) => product.name.toLowerCase().includes(keyword.toLowerCase()))
+
   return (
     <main className="products-page">
-      <h1 className="products-page-title">전체상품</h1>
+      <h1 className="products-page-title">전체 상품</h1>
       <ProductTabs currentId={currentTab.id} currentPrice={currentPrice} />
       <div className="products-page-filter">
         <ProductSearch value={query} onChange={setQuery} />
@@ -85,22 +90,22 @@ function Products() {
       </div>
 
       {items.length > 0 && <ProductGrid key={currentTab.id} items={items.slice(0, visibleCount)} />}
-      {/* 아직 안 보인 상품이 있을 때만 나온다. 예: 더보기(12/24) */}
+      {/* 아직 안 보인 상품이 있을 때만 나온다. 예: 상품 더 보기 (12/24) */}
       {items.length > visibleCount && (
         <button
           type="button"
           className="products-page-more"
           onClick={() => setVisibleCount(visibleCount + PAGE_SIZE)}
         >
-          더보기({visibleCount}/{items.length})
+          상품 더 보기 ({visibleCount}/{items.length})
         </button>
       )}
-      {tabItems.length === 0 && <p className="products-page-empty">준비 중인 상품입니다</p>}
+      {tabItems.length === 0 && <p className="products-page-empty">준비 중인 상품입니다.</p>}
       {tabItems.length > 0 && items.length === 0 && (
         <div className="products-page-empty">
-          <p>조건에 맞는 상품이 없습니다.</p>
+          <p>{noSearchResult ? `'${keyword}' 검색 결과가 없습니다.` : '조건에 맞는 상품이 없습니다.'}</p>
           <button type="button" className="products-page-reset" onClick={resetFilters}>
-            조건 지우기
+            전체 상품 보기
           </button>
         </div>
       )}

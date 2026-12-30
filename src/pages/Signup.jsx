@@ -9,12 +9,12 @@ const PASSWORD_MIN = 8
 // 잘못 쓴 칸마다 안내 글을 만든다. 모두 맞으면 빈 객체
 function checkForm({ name, email, password, passwordCheck }) {
   const errors = {}
-  if (!name.trim()) errors.name = '이름을 입력해 주세요.'
-  if (!email.trim()) errors.email = '이메일을 입력해 주세요.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = '이메일 모양을 확인해 주세요. (예: hankan@example.com)'
-  if (!password) errors.password = '비밀번호를 입력해 주세요.'
+  if (!name.trim()) errors.name = '이름을 입력하세요.'
+  if (!email.trim()) errors.email = '이메일을 입력하세요.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = '이메일 형식을 확인하세요. (예: hankan@example.com)'
+  if (!password) errors.password = '비밀번호를 입력하세요.'
   else if (password.length < PASSWORD_MIN) errors.password = `비밀번호는 ${PASSWORD_MIN}자 이상이어야 합니다.`
-  if (!passwordCheck) errors.passwordCheck = '비밀번호를 한 번 더 입력해 주세요.'
+  if (!passwordCheck) errors.passwordCheck = '비밀번호를 한 번 더 입력하세요.'
   else if (password !== passwordCheck) errors.passwordCheck = '비밀번호가 서로 다릅니다.'
   return errors
 }
@@ -52,7 +52,7 @@ function Signup() {
       }
       setErrors({ email: '이미 가입한 이메일입니다.' })
     } catch {
-      setErrors({ form: '이 브라우저에서는 가입할 수 없습니다. 주소가 https 나 localhost 인지 확인해 주세요.' })
+      setErrors({ form: '가입할 수 없습니다. 주소가 https로 시작하는지 확인하세요.' })
     }
     setSending(false)
   }

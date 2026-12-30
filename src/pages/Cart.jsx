@@ -20,7 +20,7 @@ function Cart() {
       <main className="simple-page">
         <h1 className="simple-page-title">장바구니</h1>
         <p className="simple-page-text simple-page-empty">담은 상품이 없습니다.</p>
-        <Link to="/products" className="simple-page-btn">상품 보러 가기</Link>
+        <Link to="/products" className="simple-page-btn">필요한 것 찾기</Link>
       </main>
     )
   }

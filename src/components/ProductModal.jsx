@@ -125,7 +125,7 @@ function ProductModal({ product, onClose }) {
           <p className="modal-desc">{product.description}</p>
           <p className="modal-stock">재고 {product.stock}개</p>
 
-          {soldOut && <p className="modal-sold-out-text">지금은 품절된 상품이에요.</p>}
+          {soldOut && <p className="modal-sold-out-text">품절된 상품입니다.</p>}
 
           <div className="modal-actions">
             <WishButton product={product} withText />

@@ -14,7 +14,7 @@ function Footer() {
           <div className="footer-col">
             <p className="footer-logo">{shopName}</p>
             <p className="footer-text">
-              © {year} {shopName}. All rights reserved.
+              © {year} {shopName}
             </p>
           </div>
 

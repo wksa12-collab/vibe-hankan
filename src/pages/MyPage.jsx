@@ -19,7 +19,7 @@ function MyPage() {
         {items.length === 0 && (
           <>
             <p className="simple-page-text simple-page-empty">찜한 상품이 없습니다.</p>
-            <Link to="/products" className="simple-page-btn">상품 보러 가기</Link>
+            <Link to="/products" className="simple-page-btn">필요한 것 찾기</Link>
           </>
         )}
       </section>
