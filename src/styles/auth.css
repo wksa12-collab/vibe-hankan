@@ -24,6 +24,7 @@
   margin: 0;
   font-family: var(--font-title);
   font-size: var(--font-size-title);
+  line-height: var(--line-title);
   font-weight: normal;
   text-align: center;
   overflow-wrap: anywhere;
@@ -32,6 +33,7 @@
 .auth-text {
   margin: 0;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
   text-align: center;
   overflow-wrap: anywhere;
@@ -45,7 +47,9 @@
   margin: 0;
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);
-  background: var(--color-secondary);
+  line-height: var(--line-small);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   word-break: keep-all;
 }
@@ -54,6 +58,7 @@
   display: block;
   margin-bottom: var(--space-xs);
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
 }
 
 .auth-input-wrap {
@@ -108,6 +113,7 @@
 .auth-error {
   margin: var(--space-xs) 0 0;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-error);
   word-break: keep-all;
 }
@@ -117,7 +123,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--size-button);
+  padding: 0 var(--space-lg);
   font: inherit;
   text-decoration: none;
   border-radius: var(--radius-md);
@@ -135,14 +142,15 @@
 }
 
 .auth-submit:disabled {
-  opacity: 0.6;
+  color: var(--color-text-sub);
+  background: var(--color-border);
   cursor: default;
 }
 
 .auth-sub-btn {
-  color: var(--color-text);
+  color: var(--color-primary);
   background: var(--color-white);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-primary);
 }
 
 .auth-input:focus-visible,

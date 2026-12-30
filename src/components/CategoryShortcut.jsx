@@ -7,7 +7,7 @@ import '../styles/category.css'
 // (상품 임시 그림의 카테고리 아이콘과 같은 모양)
 function CategoryIcon({ id }) {
   const common = {
-    fill: '#fff',
+    fill: 'var(--color-white)',
     stroke: 'currentColor',
     strokeWidth: 3,
     strokeLinecap: 'round',
@@ -60,10 +60,7 @@ function CategoryShortcut() {
         {categories.map((cat) => (
           <li key={cat.id}>
             <Link to={productsPath(cat.id)} className="shortcut-btn">
-              <span
-                className="shortcut-icon"
-                style={{ backgroundColor: cat.bg, color: cat.color }}
-              >
+              <span className="shortcut-icon">
                 <CategoryIcon id={cat.id} />
               </span>
               <span className="shortcut-name">{cat.name}</span>

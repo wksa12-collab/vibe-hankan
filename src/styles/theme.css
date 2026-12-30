@@ -1,5 +1,5 @@
 /* 색과 글꼴 시안: 골목 천원 가격표
-   사이트 전체 색과 글꼴은 여기 값만 바꾸면 한꺼번에 바뀐다. */
+   사이트 전체 색과 글꼴은 여기 값만 바꾸면 한꺼번에 바뀐다. 규칙은 DESIGN.md 에 있다. */
 
 :root {
   /* ---------- 시안 색 5개 ---------- */
@@ -9,33 +9,48 @@
   --color-text: #2a1d1a;      /* 글자 */
   --color-accent: #1f5fa8;    /* 강조: 장바구니 숫자, NEW 표시, 링크 (위 글자는 흰색) */
 
-  /* ---------- 시안 색에서 만든 보조 값 ---------- */
-  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 45%, #fff); /* 이용 안내 배경: 아주 연한 보조색 */
+  /* ---------- 보조 색 ---------- */
   --color-white: #fff;                                                  /* 헤더, 카드 바탕 */
   --color-error: #c62828;                                               /* 입력 칸이 잘못됐을 때 빨간 안내 */
-  --color-primary-dark: color-mix(in srgb, var(--color-primary) 82%, #000); /* 버튼 마우스 올림 */
-  --color-text-sub: color-mix(in srgb, var(--color-text) 75%, #fff);   /* 설명 글, 유틸 메뉴 */
-  --color-border: color-mix(in srgb, var(--color-text) 12%, #fff);     /* 얇은 선 */
+  --color-primary-dark: #a11f18; /* 버튼 마우스 올림 */
+  --color-text-sub: #5f5553;   /* 설명 글, 유틸 메뉴, 비활성 글자 */
+  --color-border: #e5e4e4;     /* 얇은 선, 비활성 버튼 바탕 */
 
   /* ---------- 시안 글꼴 2개 (index.html 에서 Google Fonts 로 불러옴) ---------- */
   --font-title: 'Do Hyeon', 'Gothic A1', sans-serif; /* 제목·가격 글꼴 */
   --font-body: 'Gothic A1', 'Malgun Gothic', sans-serif; /* 본문 글꼴 */
 
   /* ---------- 글자 크기 ---------- */
+  --font-size-count: 12px; /* 아이콘 위 숫자에만 */
   --font-size-sm: 14px;  /* 작은 설명 글 */
   --font-size-md: 16px;  /* 기본 글 */
   --font-size-lg: 20px;  /* 작은 제목 */
-  --font-size-xl: 28px;  /* 큰 가격, 상세 상품명 */
+  --font-size-price: 22px; /* card 가격 (휴대폰 20px) */
+  --font-size-logo: 24px;  /* 로고 */
   --font-size-title: 32px; /* 섹션·화면 제목 (제목 글꼴은 굵기가 하나라 크기로 차이를 준다) */
 
-  /* ---------- 간격 ---------- */
+  --font-size-hero: 48px;  /* hero 제목 (휴대폰 28px) */
+
+  /* ---------- 줄 간격 ---------- */
+  --line-hero: 1.2;     /* hero 제목 */
+  --line-title: 1.3;    /* 큰 제목, 가격 */
+  --line-subtitle: 1.4; /* 작은 제목 */
+  --line-small: 1.5;    /* 작은 글자 */
+  --line-body: 1.6;     /* 본문 */
+
+  /* ---------- 누르는 곳 크기 ---------- */
+  --size-button: 48px;      /* 주·보조 버튼 높이 */
+  --size-icon-button: 44px; /* 아이콘 버튼, 고르기 버튼 높이 */
+
+  /* ---------- 간격: 4, 8, 12, 16, 24, 40, 64 만 쓴다 ---------- */
   --space-xs: 4px;
   --space-sm: 8px;
+  --space-12: 12px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 48px;
+  --space-xl: 40px;
   --content-width: 1200px; /* 안쪽 내용 최대 너비 (좌우 여백 포함) */
-  --content-padding: 20px; /* 안쪽 내용 좌우 여백 */
+  --content-padding: 24px; /* 안쪽 내용 좌우 여백 (휴대폰 16px) */
   --section-space: 64px;   /* 메인 section 위아래 여백 (휴대폰은 맨 아래에서 40px) */
 
   /* ---------- 모서리 ---------- */
@@ -48,6 +63,9 @@
 @media (max-width: 767px) {
   :root {
     --section-space: 40px;
+    --content-padding: 16px;
     --font-size-title: 26px;
+    --font-size-price: 20px;
+    --font-size-hero: 28px;
   }
 }

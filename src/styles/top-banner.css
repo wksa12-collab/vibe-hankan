@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   max-width: var(--content-width);
-  height: 40px;
+  height: var(--size-icon-button);
   margin: 0 auto;
   padding: 0 calc(var(--content-padding) + 32px); /* 글자가 오른쪽 X 버튼과 겹치지 않게 */
 }
@@ -25,18 +25,19 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   font-weight: 500;
 }
 
 .top-banner-close {
   position: absolute;
   top: 0;
-  right: calc(var(--content-padding) - 10px); /* 버튼 안쪽 빈칸만큼 당겨서 X 그림을 내용 끝에 맞춘다 */
+  right: calc(var(--content-padding) - var(--space-12)); /* 버튼 안쪽 빈칸만큼 당겨서 X 그림을 내용 끝에 맞춘다 */
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
   padding: 0;
   border: 0;
   background: none;

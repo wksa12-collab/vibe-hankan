@@ -34,10 +34,11 @@
   top: var(--space-sm);
   right: var(--space-sm);
   z-index: 1;
-  width: 40px;
-  height: 40px;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
+  padding: 0;
   font: inherit;
-  font-size: 26px;
+  font-size: var(--font-size-lg);
   line-height: 1;
   color: var(--color-text);
   background: var(--color-white);
@@ -52,13 +53,13 @@
 }
 
 .modal-close:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 /* 큰 이미지 */
 .modal-img-wrap {
-  background: var(--color-secondary);
+  background: var(--color-white);
 }
 
 .modal-img {
@@ -85,15 +86,15 @@
 .modal-badges {
   display: flex;
   gap: var(--space-xs);
-  min-height: 22px;
+  min-height: calc(var(--font-size-sm) * var(--line-small) + var(--space-sm)); /* badge 가 없어도 한 줄 자리 */
   margin-bottom: var(--space-sm);
 }
 
 .modal-badge {
-  padding: 2px var(--space-sm);
-  font-size: 12px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  line-height: 18px;
+  line-height: var(--line-small);
   border-radius: var(--radius-md);
 }
 
@@ -121,8 +122,9 @@
 .modal-name {
   margin: 0 0 var(--space-md);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: normal;
+  line-height: var(--line-subtitle);
   color: var(--color-text);
 }
 
@@ -142,10 +144,11 @@
 
 /* 노란 가격표 (상품 card 와 같은 모양) */
 .modal-price-now {
-  padding: 2px var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-title);
   font-weight: normal;
+  line-height: var(--line-title);
   background: var(--color-secondary);
   border-radius: var(--radius-sm);
   color: var(--color-primary);
@@ -161,7 +164,7 @@
 .modal-desc {
   margin: var(--space-md) 0 0;
   font-size: var(--font-size-md);
-  line-height: 1.6;
+  line-height: var(--line-body);
   color: var(--color-text);
 }
 
@@ -202,10 +205,6 @@
   .modal-body {
     padding: var(--space-lg) var(--space-md);
   }
-
-  .modal-name {
-    font-size: var(--font-size-lg);
-  }
 }
 
 /* 찜 / 장바구니 버튼 */
@@ -222,25 +221,20 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  min-height: 48px;
-  padding: 0 var(--space-md);
+  min-height: var(--size-button);
+  padding: 0 var(--space-lg);
   font: inherit;
   white-space: nowrap;
-  color: var(--color-text);
+  color: var(--color-primary);
   background: var(--color-white);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   cursor: pointer;
 }
 
 .modal-action-btn:hover {
-  border-color: var(--color-primary);
-}
-
-.modal-action-btn.is-wished {
-  color: var(--color-primary);
-  background: var(--color-secondary);
-  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 .modal-action-btn.is-in-cart {
@@ -250,11 +244,13 @@
 }
 
 .modal-action-btn:disabled {
-  opacity: 0.5;
+  color: var(--color-text-sub);
+  background: var(--color-border);
+  border-color: var(--color-border);
   cursor: default;
 }
 
 .modal-action-btn:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }

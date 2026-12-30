@@ -1,10 +1,5 @@
 /* 이용 안내: 가볍다 / 깔끔하다 / 알뜰하다 — 색, 글꼴, 간격은 theme.css 변수만 쓴다 */
 
-/* 배경은 화면 끝까지, 안쪽 내용만 최대 너비 */
-.usage-guide {
-  background: var(--color-secondary-light);
-}
-
 .usage-guide-inner {
   max-width: var(--content-width);
   margin: 0 auto;
@@ -15,6 +10,7 @@
   margin: 0 0 var(--space-lg);
   font-family: var(--font-title);
   font-size: var(--font-size-title);
+  line-height: var(--line-title);
   font-weight: normal;
   color: var(--color-text);
   text-align: center;
@@ -36,14 +32,15 @@
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-lg) var(--space-md);
-  background: var(--color-secondary);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   text-align: center;
 }
 
 .guide-step-num {
-  width: var(--space-xl);
-  height: var(--space-xl);
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,6 +56,7 @@
   font-family: var(--font-title);
   font-size: var(--font-size-lg);
   font-weight: normal;
+  line-height: var(--line-subtitle);
   color: var(--color-text);
 }
 
@@ -66,11 +64,13 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
+  word-break: keep-all;
 }
 
 /* 좁은 화면: 3단계 세로 */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .guide-steps {
     grid-template-columns: 1fr;
     gap: var(--space-md);

@@ -5,6 +5,13 @@
 body {
   margin: 0;
   font-family: var(--font-body);
+  line-height: var(--line-body);
   color: var(--color-text);
   background: var(--color-bg);
+}
+
+/* 키보드 초점: 따로 정하지 않은 링크와 버튼도 같은 모양 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

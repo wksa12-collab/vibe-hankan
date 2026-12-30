@@ -46,18 +46,19 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-md);
   height: 100%;
   margin: 0 auto;
 }
 
-.util-btn {
-  font-size: 12px;
+.header .util-btn {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
   text-decoration: none;
 }
 
-.util-btn:hover {
+.header .util-btn:hover {
   color: var(--color-text);
 }
 
@@ -73,13 +74,13 @@
 .header-main {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-lg);
   height: 64px;
 }
 
 .header .logo {
   text-decoration: none;
-  font-size: 24px;
+  font-size: var(--font-size-logo);
   font-weight: normal;
   letter-spacing: -0.5px;
   font-family: var(--font-title);
@@ -98,7 +99,8 @@
   list-style: none;
   display: flex;
   justify-content: safe center;
-  gap: 32px;
+  align-items: center;
+  gap: var(--space-lg);
   margin: 0;
   padding: 0;
 }
@@ -107,7 +109,7 @@
   display: inline-block;
   color: inherit;
   text-decoration: none;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -118,8 +120,8 @@
 
 /* 1,000원 코너: 노란 가격표 모양 (늘어난 폭만큼 바깥 여백을 당겨 메뉴 간격은 그대로) */
 .category-btn.is-price-corner {
-  margin: 0 -8px;
-  padding: 2px 8px;
+  margin: 0 calc(var(--space-sm) * -1);
+  padding: var(--space-xs) var(--space-sm);
   background: var(--color-secondary);
   border-radius: var(--radius-sm);
 }
@@ -127,13 +129,17 @@
 .header-icons {
   display: flex;
   align-items: center;
-  gap: 14px;
+  /* 버튼 안쪽 빈칸만큼 당겨서 그림을 내용 끝에 맞춘다 */
+  margin-right: calc(var(--space-sm) * -1);
 }
 
 .header .icon-btn {
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
   color: var(--color-text);
 }
 
@@ -143,15 +149,15 @@
 
 .icon-count {
   position: absolute;
-  top: -5px;
-  right: -8px;
+  top: var(--space-xs);
+  right: var(--space-xs);
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--space-xs);
   border-radius: var(--radius-sm);
   background: var(--color-accent);
   color: var(--color-white);
-  font-size: 10px;
+  font-size: var(--font-size-count);
   line-height: 16px;
   text-align: center;
 }
@@ -170,6 +176,11 @@
   .header-util,
   .category {
     display: none;
+  }
+
+  /* 좁은 휴대폰에서도 로고와 아이콘 4개가 한 줄에 들어가게 */
+  .header-main {
+    gap: var(--space-sm);
   }
 
   .header-icons {
@@ -244,6 +255,11 @@
 
 .drawer .drawer-close {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
+  margin-right: calc(var(--space-sm) * -1);
 }
 
 .drawer .drawer-close:hover {
@@ -286,6 +302,7 @@
 .drawer .drawer-util-btn {
   text-decoration: none;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
 }
 

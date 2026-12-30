@@ -37,6 +37,7 @@
 .cart-item-price {
   margin: 0;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
 }
 
@@ -48,8 +49,8 @@
 }
 
 .cart-item-quantity button {
-  width: 40px;
-  height: 40px;
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
   padding: 0;
   font: inherit;
   font-size: var(--font-size-lg);
@@ -61,7 +62,8 @@
 }
 
 .cart-item-quantity button:disabled {
-  opacity: 0.3;
+  color: var(--color-text-sub);
+  background: var(--color-border);
   cursor: default;
 }
 
@@ -81,6 +83,7 @@
   padding: var(--space-sm);
   font: inherit;
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
   background: none;
   border: 0;
@@ -92,7 +95,7 @@
 }
 
 .cart-item button:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -106,7 +109,8 @@
 .cart-total strong {
   margin-left: var(--space-sm);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-title);
+  line-height: var(--line-title);
   font-weight: normal;
   color: var(--color-primary);
 }

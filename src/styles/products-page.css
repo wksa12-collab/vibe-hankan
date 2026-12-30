@@ -11,6 +11,7 @@
   margin: 0 0 var(--space-lg);
   font-family: var(--font-title);
   font-size: var(--font-size-title);
+  line-height: var(--line-title);
   font-weight: normal;
   color: var(--color-text);
   text-align: center;
@@ -28,8 +29,10 @@
 }
 
 .product-tab {
-  display: block;
-  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  min-height: var(--size-icon-button);
+  padding: 0 var(--space-md);
   font-family: var(--font-body);
   font-size: var(--font-size-md);
   color: var(--color-text);
@@ -47,7 +50,7 @@
 
 .product-tab:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 /* 고른 tab */
@@ -79,10 +82,10 @@
 
 .product-search-input {
   width: 100%;
-  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md); /* 오른쪽은 x 버튼 자리 */
+  height: var(--size-icon-button);
+  padding: 0 calc(var(--size-icon-button) + var(--space-xs)) 0 var(--space-md); /* 오른쪽은 x 버튼 자리 */
   font-family: var(--font-body);
   font-size: var(--font-size-md);
-  line-height: 1.6;
   color: var(--color-text);
   background: var(--color-white);
   border: 1px solid var(--color-border);
@@ -96,14 +99,15 @@
 
 .product-search-input:focus {
   border-color: var(--color-primary);
-  outline: 1px solid var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .product-search-clear {
   position: absolute;
   top: 0;
   right: var(--space-xs);
-  width: 40px;
+  width: var(--size-icon-button);
   height: 100%;
   padding: 0;
   font-family: var(--font-body);
@@ -122,6 +126,7 @@
 
 .product-search-clear:focus-visible {
   outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* 검색창 아래 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 (휴대폰에서도 같은 자리) */
@@ -151,7 +156,7 @@
 
 .products-page-sort:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .products-page-count {
@@ -159,6 +164,7 @@
   margin: 0;
   overflow-wrap: anywhere; /* 긴 검색어도 화면 밖으로 넘치지 않게 */
   font-size: var(--font-size-sm);
+  line-height: var(--line-small);
   color: var(--color-text-sub);
 }
 
@@ -174,9 +180,10 @@
   margin: 0 0 var(--space-md);
 }
 
-/* 조건 지우기 버튼 */
+/* 전체 상품 보기 버튼 */
 .products-page-reset {
-  padding: var(--space-sm) var(--space-lg);
+  min-height: var(--size-button);
+  padding: 0 var(--space-lg);
   font-family: var(--font-body);
   font-size: var(--font-size-md);
   color: var(--color-white);
@@ -199,7 +206,7 @@
 .products-page-more {
   display: block;
   min-width: 200px;
-  min-height: 48px;
+  min-height: var(--size-button);
   margin: var(--space-lg) auto 0;
   padding: 0 var(--space-lg);
   font-family: var(--font-body);
@@ -212,7 +219,8 @@
 }
 
 .products-page-more:hover {
-  background: var(--color-secondary);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 .products-page-more:focus-visible {
