@@ -2,7 +2,7 @@
 
 /* 배경은 화면 끝까지, 안쪽 내용만 최대 너비 */
 .top-banner {
-  background: var(--color-accent);
+  background: var(--color-secondary);
   color: var(--color-text);
 }
 

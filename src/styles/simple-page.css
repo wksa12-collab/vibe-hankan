@@ -11,7 +11,7 @@
 .simple-page-title {
   margin: 0 0 var(--space-lg);
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-title);
   font-weight: normal;
   color: var(--color-text);
   word-break: keep-all;
@@ -30,7 +30,7 @@
   color: var(--color-white);
   text-decoration: none;
   background: var(--color-primary);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
 }
 
 .simple-page-btn:hover {

@@ -94,11 +94,11 @@
   font-size: 12px;
   font-weight: 700;
   line-height: 18px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
 }
 
 .modal-badge-new {
-  color: var(--color-text);
+  color: var(--color-white);
   background: var(--color-accent);
 }
 
@@ -122,7 +122,7 @@
   margin: 0 0 var(--space-md);
   font-family: var(--font-title);
   font-size: var(--font-size-xl);
-  font-weight: 800;
+  font-weight: normal;
   color: var(--color-text);
 }
 
@@ -140,9 +140,14 @@
   color: var(--color-text-sub);
 }
 
+/* 노란 가격표 (상품 card 와 같은 모양) */
 .modal-price-now {
+  padding: 2px var(--space-sm);
+  font-family: var(--font-title);
   font-size: var(--font-size-xl);
-  font-weight: 800;
+  font-weight: normal;
+  background: var(--color-secondary);
+  border-radius: var(--radius-sm);
   color: var(--color-primary);
 }
 
@@ -224,7 +229,7 @@
   color: var(--color-text);
   background: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 

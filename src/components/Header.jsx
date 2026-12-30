@@ -80,7 +80,7 @@ function CategoryItem({ name, className, active, onNavigate }) {
     <Link
       to={tab ? productsPath(tab.id) : productsPath('all', 1000)}
       state={tab ? undefined : { resetSearch: true }}
-      className={className}
+      className={tab ? className : `${className} is-price-corner`}
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
     >

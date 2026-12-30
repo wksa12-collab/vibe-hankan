@@ -33,7 +33,7 @@
 .shortcut-icon {
   width: 84px;
   height: 84px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;

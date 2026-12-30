@@ -23,7 +23,7 @@
 .auth-title {
   margin: 0;
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-title);
   font-weight: normal;
   text-align: center;
   overflow-wrap: anywhere;
@@ -38,7 +38,7 @@
 }
 
 .auth-text a {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .auth-notice {
@@ -46,7 +46,7 @@
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);
   background: var(--color-secondary);
-  border-radius: var(--space-sm);
+  border-radius: var(--radius-sm);
   word-break: keep-all;
 }
 
@@ -68,7 +68,7 @@
   color: var(--color-text);
   background: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--space-sm);
+  border-radius: var(--radius-sm);
 }
 
 .auth-input.has-eye {
@@ -120,7 +120,7 @@
   min-height: 48px;
   font: inherit;
   text-decoration: none;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 

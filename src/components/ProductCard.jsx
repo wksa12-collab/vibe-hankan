@@ -44,7 +44,7 @@ function ProductCard({ product, onOpen }) {
               <span className="modal-sr-only">정가 </span>
               {won(product.price)}
             </del>
-            <span>
+            <span className="product-card-price-now">
               <span className="modal-sr-only">할인가 </span>
               {won(product.salePrice)}
             </span>
@@ -53,7 +53,9 @@ function ProductCard({ product, onOpen }) {
             </span>
           </p>
         ) : (
-          <p className="product-card-price">{won(product.price)}</p>
+          <p className="product-card-price">
+            <span className="product-card-price-now">{won(product.price)}</span>
+          </p>
         )}
       </div>
     </article>

@@ -13,9 +13,9 @@
   transition: box-shadow 0.2s;
 }
 
-/* 스크롤을 내렸을 때 아래쪽 옅은 그림자 */
+/* 스크롤을 내렸을 때 아래쪽 선을 도톰하게 */
 .header.is-scrolled {
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text) 10%, transparent);
+  box-shadow: 0 2px 0 var(--color-border);
 }
 
 .header-inner {
@@ -79,8 +79,8 @@
 
 .header .logo {
   text-decoration: none;
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: normal;
   letter-spacing: -0.5px;
   font-family: var(--font-title);
   color: var(--color-primary);
@@ -116,6 +116,14 @@
   color: var(--color-primary);
 }
 
+/* 1,000원 코너: 노란 가격표 모양 (늘어난 폭만큼 바깥 여백을 당겨 메뉴 간격은 그대로) */
+.category-btn.is-price-corner {
+  margin: 0 -8px;
+  padding: 2px 8px;
+  background: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
 .header-icons {
   display: flex;
   align-items: center;
@@ -140,9 +148,9 @@
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-white);
   font-size: 10px;
   line-height: 16px;
   text-align: center;

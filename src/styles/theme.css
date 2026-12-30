@@ -1,31 +1,32 @@
-/* 색과 글꼴 시안: 산뜻한 자취 마켓
+/* 색과 글꼴 시안: 골목 천원 가격표
    사이트 전체 색과 글꼴은 여기 값만 바꾸면 한꺼번에 바뀐다. */
 
 :root {
   /* ---------- 시안 색 5개 ---------- */
-  --color-primary: #4542b6;   /* 주 색: 로고, 버튼, 가격, 마우스 올림 */
-  --color-secondary: #eeedfc; /* 보조 색: hero 배경 같은 옅은 면 */
-  --color-bg: #fafaf8;        /* 배경 */
-  --color-text: #24262d;      /* 글자 */
-  --color-accent: #d9ed92;    /* 강조: 장바구니 숫자 배지 */
+  --color-primary: #c4261d;   /* 주 색: 로고, 버튼, 가격, 마우스 올림 */
+  --color-secondary: #ffe27a; /* 보조 색: 가격표, 띠배너, 1,000원 코너 */
+  --color-bg: #ffffff;        /* 배경 */
+  --color-text: #2a1d1a;      /* 글자 */
+  --color-accent: #1f5fa8;    /* 강조: 장바구니 숫자, NEW 표시, 링크 (위 글자는 흰색) */
 
   /* ---------- 시안 색에서 만든 보조 값 ---------- */
   --color-secondary-light: color-mix(in srgb, var(--color-secondary) 45%, #fff); /* 이용 안내 배경: 아주 연한 보조색 */
   --color-white: #fff;                                                  /* 헤더, 카드 바탕 */
   --color-error: #c62828;                                               /* 입력 칸이 잘못됐을 때 빨간 안내 */
   --color-primary-dark: color-mix(in srgb, var(--color-primary) 82%, #000); /* 버튼 마우스 올림 */
-  --color-text-sub: color-mix(in srgb, var(--color-text) 65%, #fff);   /* 설명 글, 유틸 메뉴 */
+  --color-text-sub: color-mix(in srgb, var(--color-text) 75%, #fff);   /* 설명 글, 유틸 메뉴 */
   --color-border: color-mix(in srgb, var(--color-text) 12%, #fff);     /* 얇은 선 */
 
   /* ---------- 시안 글꼴 2개 (index.html 에서 Google Fonts 로 불러옴) ---------- */
-  --font-title: 'Gowun Dodum', 'Noto Sans KR', sans-serif; /* 제목 글꼴 */
-  --font-body: 'Noto Sans KR', 'Malgun Gothic', sans-serif; /* 본문 글꼴 */
+  --font-title: 'Do Hyeon', 'Gothic A1', sans-serif; /* 제목·가격 글꼴 */
+  --font-body: 'Gothic A1', 'Malgun Gothic', sans-serif; /* 본문 글꼴 */
 
   /* ---------- 글자 크기 ---------- */
   --font-size-sm: 14px;  /* 작은 설명 글 */
   --font-size-md: 16px;  /* 기본 글 */
   --font-size-lg: 20px;  /* 작은 제목 */
-  --font-size-xl: 28px;  /* 섹션 제목 */
+  --font-size-xl: 28px;  /* 큰 가격, 상세 상품명 */
+  --font-size-title: 32px; /* 섹션·화면 제목 (제목 글꼴은 굵기가 하나라 크기로 차이를 준다) */
 
   /* ---------- 간격 ---------- */
   --space-xs: 4px;
@@ -35,16 +36,18 @@
   --space-xl: 48px;
   --content-width: 1200px; /* 안쪽 내용 최대 너비 (좌우 여백 포함) */
   --content-padding: 20px; /* 안쪽 내용 좌우 여백 */
-  --section-space: 80px;   /* 메인 section 위아래 여백 (휴대폰은 맨 아래에서 48px) */
+  --section-space: 64px;   /* 메인 section 위아래 여백 (휴대폰은 맨 아래에서 40px) */
 
   /* ---------- 모서리 ---------- */
-  --radius-md: 12px;
-  --radius-full: 999px;
+  --radius-sm: 4px;     /* 입력 칸, 작은 사진 */
+  --radius-md: 4px;     /* 상품 사진, 상자, 버튼 */
+  --radius-full: 999px; /* 동그란 아이콘 버튼, 점 */
 }
 
 /* 휴대폰 화면 */
 @media (max-width: 767px) {
   :root {
-    --section-space: 48px;
+    --section-space: 40px;
+    --font-size-title: 26px;
   }
 }

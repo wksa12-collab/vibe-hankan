@@ -19,7 +19,7 @@
   padding: var(--space-sm) 0;
   transform: translateY(-50%);
   font-size: var(--font-size-sm);
-  color: var(--color-text-sub);
+  color: var(--color-accent);
   text-decoration: none;
 }
 
@@ -31,7 +31,7 @@
 .product-list-title {
   margin: 0;
   font-family: var(--font-title);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-title);
   font-weight: normal;
   color: var(--color-text);
   text-align: center;
@@ -41,15 +41,13 @@
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 24px 12px; /* 상자 테두리가 없어서 위아래를 더 띄워 구분한다 */
 }
 
+/* 상자 없이 사진과 글자만 둔다. 모서리는 사진에만 준다 */
 .product-card {
   position: relative;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 /* 상품명 버튼: 글자 모양은 그대로, 눌리는 영역은 card 전체 */
@@ -84,6 +82,8 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border: 1px solid var(--color-border); /* 미색 사진이 배경에 묻히지 않게 */
+  border-radius: var(--radius-md);
 }
 
 /* 찜·장바구니 버튼: 이미지 오른쪽 아래 (badge 는 왼쪽 위라서 겹치지 않는다) */
@@ -147,7 +147,7 @@
 }
 
 .product-card-body {
-  padding: 14px 16px 18px;
+  padding: 10px 2px 0;
 }
 
 .product-card-name {
@@ -168,6 +168,16 @@
   color: var(--color-primary);
 }
 
+/* 노란 가격표: 이 card 에서 가장 먼저 보이는 것 */
+.product-card-price-now {
+  padding: 1px var(--space-sm);
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: normal;
+  background: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
 /* 할인 상품의 정가: 연한 글자색에 가운데 줄 (상세 modal 과 같은 모양) */
 .product-card-price-original {
   font-size: var(--font-size-sm);
@@ -185,7 +195,7 @@
 /* 중간 화면: 4열 유지, 간격만 줄이기 */
 @media (max-width: 900px) {
   .product-grid {
-    gap: 12px;
+    gap: 20px 8px;
   }
 }
 
@@ -204,14 +214,14 @@
 /* 휴대폰 화면: 2열 유지, 여백만 줄이기 */
 @media (max-width: 480px) {
   .product-card-body {
-    padding: 10px 12px 14px;
+    padding: 10px 2px 0;
   }
 
   .product-card-name {
     font-size: 14px;
   }
 
-  .product-card-price {
-    font-size: 16px;
+  .product-card-price-now {
+    font-size: 20px;
   }
 }
