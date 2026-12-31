@@ -3,8 +3,9 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import PriceFilter from '../components/PriceFilter.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import ProductSearch from '../components/ProductSearch.jsx'
+import ProductStatus from '../components/ProductStatus.jsx'
 import ProductTabs from '../components/ProductTabs.jsx'
-import { products } from '../data/products.js'
+import { useProducts } from '../data/productStore.js'
 import { productPrices } from '../data/productPrices.js'
 import { findProductTab, productsPath } from '../data/productTabs.js'
 import { productSorts, sellingPrice } from '../data/productSorts.js'
@@ -16,6 +17,7 @@ const PAGE_SIZE = 12
 // 상품 목록 화면 (#/products): 제목, 카테고리 tab, 검색창, 가격대, 결과 개수, 정렬, card grid, 더보기
 // 고른 tab 과 가격대는 주소(?tab=...&price=...)에서 읽으므로 새로고침해도 유지된다.
 function Products() {
+  const { status, products } = useProducts()
   const [searchParams] = useSearchParams()
   const location = useLocation()
   const navigate = useNavigate()
@@ -64,6 +66,15 @@ function Products() {
   const noSearchResult =
     keyword !== '' &&
     !products.some((product) => product.name.toLowerCase().includes(keyword.toLowerCase()))
+
+  if (status !== 'ready') {
+    return (
+      <main className="products-page">
+        <h1 className="products-page-title">전체 상품</h1>
+        <ProductStatus status={status} />
+      </main>
+    )
+  }
 
   return (
     <main className="products-page">

@@ -12,6 +12,7 @@ import NotFound from './pages/NotFound.jsx'
 import TopBanner from './components/TopBanner.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import ProductDetail from './components/ProductDetail.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 
 function App() {
@@ -35,6 +36,8 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      {/* 상품 상세: 보던 화면 위에 뜨는 창 */}
+      <ProductDetail />
     </>
   )
 }

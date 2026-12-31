@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { products } from './products.js'
+import { getProductState, subscribeProducts } from './productStore.js'
 
 // 장바구니 목록: [{ id: 상품 id, quantity: 수량 }]
 // 담기 버튼, GNB 숫자, 장바구니 화면이 이 목록 하나를 같이 본다. (wishStore.js 와 같은 방식)
@@ -12,10 +12,13 @@ function fitQuantity(product, quantity) {
 }
 
 // 저장된 값이 없거나 망가졌으면 빈 목록. 지금 없거나 품절된 상품은 뺀다.
+// 상품을 아직 못 불러왔으면 저장된 목록을 그대로 쓴다.
 function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     if (!Array.isArray(saved)) return []
+    const { status, products } = getProductState()
+    if (status !== 'ready') return saved.filter((item) => item?.id)
     return products
       .filter((product) => product.stock > 0)
       .flatMap((product) => {
@@ -57,6 +60,9 @@ function saveCart(next) {
 window.addEventListener('storage', (event) => {
   if (event.key === STORAGE_KEY || event.key === null) updateCart(readCart())
 })
+
+// 상품을 다 불러오면 지금 살 수 있는 상품만 남긴다
+subscribeProducts(() => updateCart(readCart()))
 
 // 장바구니에서 빼기
 export function removeFromCart(id) {

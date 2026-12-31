@@ -1,3 +1,4 @@
+// 지금은 쓰지 않는다. 상품은 Supabase 의 products 표에서 불러온다. (productStore.js)
 // 가상 상품 데이터 (한 곳에 모아 두고 화면에서 읽어 쓴다)
 // id 는 이미지 파일 이름과 같다. (예: id 'mug' → public/images/products/mug.png)
 // image 는 public/images 안의 경로. 화면에서 배포 주소(base)를 앞에 붙인다.

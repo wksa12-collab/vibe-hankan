@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { products } from '../data/products.js'
+import ProductStatus from '../components/ProductStatus.jsx'
+import { useProducts } from '../data/productStore.js'
 import { sellingPrice } from '../data/productSorts.js'
 import { removeFromCart, setCartQuantity, useCart } from '../data/cartStore.js'
 import '../styles/simple-page.css'
@@ -9,13 +10,10 @@ const won = (value) => `${value.toLocaleString('ko-KR')}원`
 
 // 장바구니 화면 (#/cart): 담은 상품, 수량 바꾸기, 삭제, 합계
 function Cart() {
-  const items = useCart().map((item) => ({
-    ...item,
-    product: products.find((product) => product.id === item.id),
-  }))
-  const total = items.reduce((sum, item) => sum + sellingPrice(item.product) * item.quantity, 0)
+  const { status, products } = useProducts()
+  const cartItems = useCart()
 
-  if (items.length === 0) {
+  if (cartItems.length === 0) {
     return (
       <main className="simple-page">
         <h1 className="simple-page-title">장바구니</h1>
@@ -24,6 +22,21 @@ function Cart() {
       </main>
     )
   }
+
+  if (status !== 'ready') {
+    return (
+      <main className="simple-page">
+        <h1 className="simple-page-title">장바구니</h1>
+        <ProductStatus status={status} />
+      </main>
+    )
+  }
+
+  const items = cartItems.map((item) => ({
+    ...item,
+    product: products.find((product) => product.id === item.id),
+  }))
+  const total = items.reduce((sum, item) => sum + sellingPrice(item.product) * item.quantity, 0)
 
   return (
     <main className="simple-page">
